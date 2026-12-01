@@ -46,6 +46,13 @@ class SilenceTest {
         assertEquals(Silence.QUALCOMM, CallAudio.pickSilence("motorola", null, "sm6150", null))
     }
 
+    @Test fun samsungMediatekUsesMediatekMuteKeys() {
+        // Galaxy A07 4G: Samsung manufacturer must not hide its MediaTek SoC.
+        assertEquals(Silence.MEDIATEK, CallAudio.pickSilence("samsung", "MediaTek", "mt6789", "mt6789"))
+        assertEquals(Silence.SAMSUNG, CallAudio.pickSilence("samsung", "Samsung", "s5e8835", "s5e8835"))
+        assertEquals(Silence.SAMSUNG_QUALCOMM, CallAudio.pickSilence("samsung", "QTI", "kalama", "qcom"))
+    }
+
     @Test fun mediatekNeverUsesTheAndroidMicMute() {
         val s = CallAudio.pickSilence("Xiaomi", "Mediatek", "mt6893", "mt6893")
         assertEquals(Silence.MEDIATEK, s)

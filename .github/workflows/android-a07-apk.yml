@@ -33,3 +33,5 @@ jobs:
           path: android/app/build/outputs/apk/release/*.apk
           retention-days: 14
           if-no-files-found: error
+
+# Build trigger refresh: 2026-12-01
